@@ -1,0 +1,62 @@
+[
+  {
+    "role": "user",
+    "content": "I am flying to London, should I take a coat?"
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='getWeather' parameters={'city': 'London'} confidence=0.95"
+  },
+  {
+    "role": "assistant",
+    "content": "Yes, it is currently 12.5 degrees Celsius with light drizzle in London, so you should take a coat."
+  },
+  {
+    "role": "user",
+    "content": "Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?"
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='calculateMath' parameters={'word_problem': 'Yossi has 5 apples, ate 2, and bought 10 more. How many does he have?'} confidence=0.95"
+  },
+  {
+    "role": "assistant",
+    "content": "5 - 2 + 10"
+  },
+  {
+    "role": "user",
+    "content": "How much is USD in ILS?"
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='getExchangeRate' parameters={'from_currency': 'USD', 'to_currency': 'ILS'} confidence=0.96"
+  },
+  {
+    "role": "assistant",
+    "content": "1 USD is equal to 2.9105 ILS."
+  },
+  {
+    "role": "user",
+    "content": "Explain what an AI agent is in one short paragraph."
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='generalChat' parameters={'message': 'Explain what an AI agent is in one short paragraph.'} confidence=0.95"
+  },
+  {
+    "role": "assistant",
+    "content": "An AI agent\u2019s like a self-running data pipeline that not just processes inputs but also makes decisions\u2014say, telling you to bring a coat in London or crunching apple math. It\u2019s useful, but don\u2019t expect it to replace your own brains unless you\u2019re tired of your own."
+  },
+  {
+    "role": "user",
+    "content": "Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?"
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='calculateMath' parameters={'word_problem': 'Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?'} confidence=0.95"
+  },
+  {
+    "role": "assistant",
+    "content": "Yossi has 13 apples."
+  }
+]
