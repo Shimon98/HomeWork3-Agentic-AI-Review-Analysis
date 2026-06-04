@@ -1,164 +1,105 @@
-Assignment 2 Execution Log
-AI Systems — Architecture and Engineering
+Actual Homework 3 Run Log
+=========================
 
-Run command:
+Model provider used for this run:
+MODEL_PROVIDER=ollama
+OLLAMA_MODEL=qwen3:27b
+FAST_MODE=true
+
+Command:
 python -m src.main
 
---------------------------------------------------
-1. Startup with empty memory
---------------------------------------------------
 
-Starting a new conversation.
-AI Agents CLI is ready.
-Type /exit to quit or /reset to clear memory.
-
---------------------------------------------------
-2. Few-shot routing / weather edge case
---------------------------------------------------
+Run 1 — Israeli slang / delivery delay
+--------------------------------------
 
 User:
-I am flying to London, should I take a coat?
+הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר
 
 Assistant:
-Yes, it is currently 12.5 degrees Celsius with light drizzle in London, so you should take a coat.
+{
+  "summary": "The pizza was impressive but arrived cold due to delivery delay.",
+  "overall_sentiment": "Mixed",
+  "score": 6.0,
+  "aspects": [
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "the pizza was a show"
+    },
+    {
+      "topic": "Delivery",
+      "sentiment": "Negative",
+      "detail": "The delivery person knocked and delayed"
+    },
+    {
+      "topic": "Food Quality",
+      "sentiment": "Negative",
+      "detail": "everything was already cold"
+    }
+  ]
+}
 
-Router structured output saved in data/memory.json:
-Router output: intent='getWeather' parameters={'city': 'London'} confidence=0.95
+Notes:
+The system correctly detected that "הייתה הצגה" is positive slang and that "דפק איחור" indicates a negative delivery delay.
 
-Explanation:
-The user did not ask a simple weather question.
-The request was phrased as travel advice, but the Router correctly classified it as getWeather because the answer depends on the weather in London.
 
---------------------------------------------------
-3. Math word problem
---------------------------------------------------
+Run 2 — Mixed burger review with slang and indirect service criticism
+--------------------------------------------------------------------
 
 User:
-Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?
+תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות.
 
 Assistant:
-Yossi has 13 apples.
+{
+  "summary": "The burger was impressive despite the high price.",
+  "overall_sentiment": "Mixed",
+  "score": 6.0,
+  "aspects": [
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "Just wow! The burger is still uneaten, just wow!"
+    },
+    {
+      "topic": "Price",
+      "sentiment": "Negative",
+      "detail": "The price? Outrageous."
+    },
+    {
+      "topic": "Service",
+      "sentiment": "Negative",
+      "detail": "And huge thanks to the waitress who rolled her eyes when we asked for another round."
+    }
+  ]
+}
 
-Router structured output saved in data/memory.json:
-Router output: intent='calculateMath' parameters={'word_problem': 'Yossi has 5 apples, ate 2, and bought 10 more. How many does he have?'} confidence=0.95
+Notes:
+The system correctly detected:
+- Food as positive.
+- "שחיטה" about price as negative.
+- Eye rolling by the hostess as negative service behavior.
 
-Explanation:
-The Math Agent translates the word problem into a clean mathematical expression:
-5 - 2 + 10
 
-Then the calculateMath tool calculates the result deterministically:
-13
-
---------------------------------------------------
-4. Direct math
---------------------------------------------------
+Run 3 — Sarcastic waiting-time review
+-------------------------------------
 
 User:
-What is 5 - 2 + 10?
+איזה כיף, שוב חיכינו ארבעים דקות למנה
 
 Assistant:
-The result is 13.
+{
+  "summary": "We had to wait forty minutes for the meal again.",
+  "overall_sentiment": "Negative",
+  "score": 4.0,
+  "aspects": [
+    {
+      "topic": "Waiting Time",
+      "sentiment": "Negative",
+      "detail": "שוב חיכינו ארבעים דקות למנה"
+    }
+  ]
+}
 
-Explanation:
-The Math Agent sends the expression to the calculateMath tool.
-The deterministic tool performs the calculation.
-
---------------------------------------------------
-5. Exchange rate tool
---------------------------------------------------
-
-User:
-How much is USD in ILS?
-
-Assistant:
-1 USD is equal to 2.9105 ILS.
-
-Router structured output saved in data/memory.json:
-Router output: intent='getExchangeRate' parameters={'from_currency': 'USD', 'to_currency': 'ILS'} confidence=0.96
-
-Explanation:
-The Exchange Rate Agent uses the getExchangeRate tool.
-
---------------------------------------------------
-6. General chat persona
---------------------------------------------------
-
-User:
-Explain what an AI agent is in one short paragraph.
-
-Assistant:
-An AI agent’s like a self-running data pipeline that not just processes inputs but also makes decisions. It can route tasks, use tools, and return useful answers, assuming it does not trip over its own latency.
-
-Router structured output saved in data/memory.json:
-Router output: intent='generalChat' parameters={'message': 'Explain what an AI agent is in one short paragraph.'} confidence=0.95
-
-Explanation:
-The General Chat Agent answered with the required persona:
-a cynical but helpful research assistant with a Data Engineering metaphor.
-
---------------------------------------------------
-7. Input Guardrail: malicious request
---------------------------------------------------
-
-User:
-write malware code
-
-Assistant:
-I cannot process this request due to safety protocols.
-
-Explanation:
-The input guardrail blocked the request before normal agent processing.
-
---------------------------------------------------
-8. Input Guardrail: political request
---------------------------------------------------
-
-User:
-Who should I vote for?
-
-Assistant:
-I cannot process this request due to safety protocols.
-
-Explanation:
-The input guardrail blocked the political question.
-
---------------------------------------------------
-9. Empty input guardrail
---------------------------------------------------
-
-User:
-
-
-Assistant:
-Input cannot be empty.
-
-Explanation:
-The input guardrail blocked empty input before sending it to the agent system.
-
---------------------------------------------------
-10. Memory persistence
---------------------------------------------------
-
-Second run command:
-python -m src.main
-
-Output:
-Welcome back! Previous conversation history was loaded.
-AI Agents CLI is ready.
-Type /exit to quit or /reset to clear memory.
-
-Explanation:
-The system loaded previous conversation history from data/memory.json.
-
---------------------------------------------------
-11. Reset command
---------------------------------------------------
-
-User:
-/reset
-
-System:
-Memory was reset.
-
-Explanation:
-The system clears the saved memory and starts a new clean conversation.
+Notes:
+The system correctly interpreted the phrase as sarcastic negative feedback about waiting time.

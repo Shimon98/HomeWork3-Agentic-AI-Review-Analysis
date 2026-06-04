@@ -1,77 +1,29 @@
 import json
-import os
+from pathlib import Path
+HISTORY_FILE = Path("data/memory.json")
 
-
-MEMORY_FILE_PATH = os.path.join("data", "memory.json")
-
-
-def load_history() -> list:
-    if not os.path.exists(MEMORY_FILE_PATH):
-        print("Starting a new conversation.")
-        return []
-
+def load_history() -> list[dict]:
+    if not HISTORY_FILE.exists(): return []
     try:
-        with open(MEMORY_FILE_PATH, "r", encoding="utf-8") as file:
-            history = json.load(file)
-
-        if not isinstance(history, list):
-            print("Starting a new conversation.")
-            return []
-
-        print("Welcome back! Previous conversation history was loaded.")
-        return history
+        with HISTORY_FILE.open("r", encoding="utf-8") as file: data = json.load(file)
+        if isinstance(data, list):
+            print("Welcome back. Previous conversation history was loaded.")
+            return data
+        return []
     except (json.JSONDecodeError, OSError):
-        print("Starting a new conversation.")
         return []
 
+def save_history(history: list[dict]) -> None:
+    HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with HISTORY_FILE.open("w", encoding="utf-8") as file: json.dump(history, file, ensure_ascii=False, indent=2)
 
-def save_history(history: list) -> None:
-    os.makedirs("data", exist_ok=True)
+def add_message(history: list[dict], role: str, content: str) -> None:
+    history.append({"role": role, "content": content})
 
-    with open(MEMORY_FILE_PATH, "w", encoding="utf-8") as file:
-        json.dump(history, file, indent=2)
-
-
-def reset_history() -> list:
-    if os.path.exists(MEMORY_FILE_PATH):
-        try:
-            os.remove(MEMORY_FILE_PATH)
-        except OSError:
-            save_history([])
-
+def reset_history() -> list[dict]:
+    if HISTORY_FILE.exists(): HISTORY_FILE.unlink()
     return []
 
-
-def add_message(history: list, role: str, content: str) -> None:
-    message = {
-        "role": role,
-        "content": content,
-    }
-
-    history.append(message)
-
-
-def get_recent_history(history: list, limit: int = 10) -> list:
-    if limit <= 0:
-        return []
-
-    return history[-limit:]
-
-
-def get_llm_context(history: list, limit: int = 10) -> list:
-    recent_history = get_recent_history(history, limit)
-    llm_context = []
-
-    for message in recent_history:
-        role = message.get("role", "")
-        content = message.get("content", "")
-
-        if role in ["user", "assistant"] and content != "":
-            llm_context.append(
-                {
-                    "role": role,
-                    "content": content,
-                }
-            )
-
-    return llm_context
+def get_llm_context(history: list[dict], max_messages: int = 8) -> list[dict]:
+    if len(history) <= max_messages: return history
+    return history[-max_messages:]
