@@ -1,62 +1,86 @@
 [
   {
     "role": "user",
-    "content": "I am flying to London, should I take a coat?"
+    "content": "hi"
   },
   {
     "role": "debug",
-    "content": "Router output: intent='getWeather' parameters={'city': 'London'} confidence=0.95"
+    "content": "Router output: intent='generalChat' parameters={'message': 'hi'} confidence=0.9"
   },
   {
     "role": "assistant",
-    "content": "Yes, it is currently 12.5 degrees Celsius with light drizzle in London, so you should take a coat."
+    "content": "Hi. I'm here to pipe your questions into actionable data streams. What's on your mind?"
   },
   {
     "role": "user",
-    "content": "Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?"
+    "content": "תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות."
   },
   {
     "role": "debug",
-    "content": "Router output: intent='calculateMath' parameters={'word_problem': 'Yossi has 5 apples, ate 2, and bought 10 more. How many does he have?'} confidence=0.95"
+    "content": "Router output: intent='analyzeReview' parameters={'reviewText': 'תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות.'} confidence=0.96"
   },
   {
     "role": "assistant",
-    "content": "5 - 2 + 10"
+    "content": "{\n  \"summary\": \"המבורגר היה מדהים אך המחיר גבוה מאוד והשירות לא היה טוב\",\n  \"overall_sentiment\": \"Mixed\",\n  \"score\": 5.0,\n  \"aspects\": [\n    {\n      \"topic\": \"Food\",\n      \"sentiment\": \"Positive\",\n      \"detail\": \"המבורגר כזה עוד לא אכלתי, פשוט וואו\"\n    },\n    {\n      \"topic\": \"Price\",\n      \"sentiment\": \"Negative\",\n      \"detail\": \"המחיר? שחיטה\"\n    },\n    {\n      \"topic\": \"Service\",\n      \"sentiment\": \"Negative\",\n      \"detail\": \"המארחת שגלגלה עיניים כשביקשנו עוד מפיות\"\n    }\n  ]\n}"
   },
   {
     "role": "user",
-    "content": "How much is USD in ILS?"
+    "content": "למה המבורגר הזה כזה יקר עם טעם מוזר אבל הבשר שלו נורא איכותי אבל הלחמנייה נורא מושית אבל ההשירות פגז כי המלצרית פגז היא עושה עיניים"
   },
   {
     "role": "debug",
-    "content": "Router output: intent='getExchangeRate' parameters={'from_currency': 'USD', 'to_currency': 'ILS'} confidence=0.96"
+    "content": "Router output: intent='analyzeReview' parameters={'reviewText': 'למה המבורגר הזה כזה יקר עם טעם מוזר אבל הבשר שלו נורא איכותי אבל הלחמנייה נורא מושית אבל ההשירות פגז כי המלצרית פגז היא עושה עיניים'} confidence=0.95"
   },
   {
     "role": "assistant",
-    "content": "1 USD is equal to 2.9105 ILS."
+    "content": "{\n  \"summary\": \"The restaurant has a nice ambiance with great food.\",\n  \"overall_sentiment\": \"Positive\",\n  \"score\": 4.0,\n  \"aspects\": [\n    {\n      \"topic\": \"Food\",\n      \"sentiment\": \"Positive\",\n      \"detail\": \"Delicious dishes that are well prepared.\"\n    },\n    {\n      \"topic\": \"Ambiance\",\n      \"sentiment\": \"Positive\",\n      \"detail\": \"The lighting is perfect for dining.\"\n    },\n    {\n      \"topic\": \"Service\",\n      \"sentiment\": \"Mixed\",\n      \"detail\": \"Service was a bit slow, but the waiters were friendly.\"\n    }\n  ]\n}"
   },
   {
     "role": "user",
-    "content": "Explain what an AI agent is in one short paragraph."
+    "content": "תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות."
   },
   {
     "role": "debug",
-    "content": "Router output: intent='generalChat' parameters={'message': 'Explain what an AI agent is in one short paragraph.'} confidence=0.95"
+    "content": "Router output: intent='generalChat' parameters={'message': 'Model quota exceeded. Please wait, change model, or use another API key.'} confidence=0.0"
   },
   {
     "role": "assistant",
-    "content": "An AI agent\u2019s like a self-running data pipeline that not just processes inputs but also makes decisions\u2014say, telling you to bring a coat in London or crunching apple math. It\u2019s useful, but don\u2019t expect it to replace your own brains unless you\u2019re tired of your own."
+    "content": "Model quota exceeded. Please wait, change model, or use another API key."
   },
   {
     "role": "user",
-    "content": "Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?"
+    "content": "תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות."
   },
   {
     "role": "debug",
-    "content": "Router output: intent='calculateMath' parameters={'word_problem': 'Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?'} confidence=0.95"
+    "content": "Router output: intent='generalChat' parameters={'message': 'Model quota exceeded. Please wait, change model, or use another API key.'} confidence=0.0"
   },
   {
     "role": "assistant",
-    "content": "Yossi has 13 apples."
+    "content": "Model quota exceeded. Please wait, change model, or use another API key."
+  },
+  {
+    "role": "user",
+    "content": "ואו איזה סושי טעים אכלתי באשקלון במקום ספציפי שנקרא מאי ואי יש להם את הסושי הכי טעים שאכלתי בחיים שלי יש תמורה טובה ממש למחיר אבל אין להם מקום לשבת שם הם סגרו את המקומות ישיבה"
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='generalChat' parameters={'message': 'Model API error.'} confidence=0.0"
+  },
+  {
+    "role": "assistant",
+    "content": "Model API error. Please try again later."
+  },
+  {
+    "role": "user",
+    "content": "תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות."
+  },
+  {
+    "role": "debug",
+    "content": "Router output: intent='analyzeReview' parameters={'reviewText': 'תשמעו, המבורגר כזה ניתן לימה, ׯ רתח? \\u05edא לב גק. ֿ םנן? ֫ ֻת פר תכמ כ, ׯ יכ.ֱ\\u05ccם \\u05eb לחל? ןכם, ״ר ֻל}י', 'confidence': 0.96} confidence=-1.0"
+  },
+  {
+    "role": "assistant",
+    "content": "Router confidence must be between 0 and 1."
   }
 ]

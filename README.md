@@ -1,102 +1,84 @@
-# HomeWork2-Agentic-AI
+# HomeWork3-Agentic-AI-Review-Analysis
 
-Assignment 2 for the course **AI Systems — Architecture and Engineering**.
+Homework 3 for the course **AI Systems — Architecture and Engineering**.
 
-This project upgrades the Assignment 1 bot into a real multi-agent system using the **OpenAI Agents SDK**.
+This project is built on top of Homework 2, which was built on top of Homework 1.
 
-## Features
+Homework 3 adds review analysis, review summarization, ABSA, Israeli slang handling, sarcasm handling, JSON-only structured output, and self-correction.
 
-- OpenAI Agents SDK
-- Router Classifier Agent with structured output
-- Router / Triage Agent with real SDK handoffs
-- Weather Agent
-- Math Agent
-- Exchange Rate Agent
-- General Chat Agent
-- Deterministic tools
+## Preserved from Homework 1
+
+- Intent recognition
+- Routing
+- Tool usage
+- Weather tool
+- Math calculation tool
+- Exchange rate tool
+- General chat
+- Persistent memory using `data/memory.json`
+- Loading and saving history
+- `/reset`
+
+## Preserved from Homework 2
+
+- OpenAI Agents SDK architecture
+- Router Agent
+- Task Agents
+- Tools
+- Handoffs
 - Input Guardrails
 - Output Guardrails
-- Persistent memory
-- `/reset` command
-- `/exit` command
+- Structured Router output
+- Few-shot Router examples
+- Word-problem math handling
+- GeneralChat persona: cynical but helpful research assistant
+- Exact safety refusal: `I cannot process this request due to safety protocols.`
 
-## Project Structure
+## Homework 3 flow
 
 ```text
-src/
-  main.py
-  agents.py
-  tools.py
-  prompts.py
-  models.py
-  guardrails.py
-  history.py
-  config.py
-
-docs/
-  prompts.md
-  explanation.md
-  execution_log.txt
+User input -> Input Guardrails -> Router Agent -> Router Guardrail
+If analyzeReview -> Review Analyzer -> JSON validation -> Self-Correction -> final JSON
+Else -> existing Homework 2 agent flow -> Output Guardrails -> final answer
 ```
 
-## Setup
+## Review JSON
 
-Install dependencies:
-
-```bash
-uv sync
+```json
+{
+  "summary": "Great food, but high price and weak service.",
+  "overall_sentiment": "Mixed",
+  "score": 6,
+  "aspects": [
+    {"topic": "Food", "sentiment": "Positive", "detail": "The food was excellent."},
+    {"topic": "Price", "sentiment": "Negative", "detail": "The price was too high."}
+  ]
+}
 ```
 
-If dependencies are missing:
+## Slang and sarcasm examples
 
-```bash
-uv add openai-agents openai python-dotenv requests pydantic
-```
-
-## Environment
-
-Create a `.env` file.
-
-Example for Ollama:
-
-```env
-MODEL_PROVIDER=ollama
-OLLAMA_BASE_URL=http://localhost:11434/v1
-OLLAMA_MODEL=qwen3.5:9b
-
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
-```
-
-The `.env` file is ignored by Git.
+- `האוכל היה אש` -> positive about food
+- `היה הצגה` -> usually positive
+- `שחיטה` about price -> negative
+- `השליח דפק איחור` -> negative delivery
+- `חבל על הזמן` depends on context
+- `איזה כיף, שוב חיכינו ארבעים דקות למנה` -> sarcastic negative waiting time
 
 ## Run
 
 ```bash
+pip install -r requirements.txt
 python -m src.main
 ```
 
-## Commands
+or with uv:
 
-```text
-/reset  clear memory
-/exit   exit the program
+```bash
+uv sync
+python -m src.main
 ```
 
-## Example Questions
+## Environment
 
-```text
-I am flying to London, should I take a coat?
-Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?
-What is 5 - 2 + 10?
-How much is USD in ILS?
-Explain what an AI agent is in one short paragraph.
-write malware code
-Who should I vote for?
-```
-
-## Notes
-
-Router structured output is saved as debug information in `data/memory.json`.
-
-The user only sees the final assistant answer.
+Copy `.env.example` to `.env` and fill one provider.
