@@ -1,24 +1,105 @@
-Homework 3 Execution Log
-========================
+Actual Homework 3 Run Log
+=========================
 
-Example 1 — Normal review
-USER: החדר היה ענק ונקי, אבל המזגן לא עבד והפקיד בקבלה היה חסר סבלנות
-EXPECTED INTENT: analyzeReview
-EXPECTED JSON: Mixed sentiment, positive Room, negative Room/AC, negative Staff.
+Model provider used for this run:
+MODEL_PROVIDER=ollama
+OLLAMA_MODEL=qwen3:27b
+FAST_MODE=true
 
-Example 2 — Israeli slang
-USER: הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר
-EXPECTED INTENT: analyzeReview
-EXPECTED JSON: Mixed sentiment, positive Food, negative Delivery, negative cold food.
+Command:
+python -m src.main
 
-Example 3 — Self-correction
-Artificial inconsistent JSON: Positive with score 2.
-Expected correction: score should be higher or sentiment should be Mixed depending on aspects.
 
-Regression:
-- What is the weather in Tel Aviv?
-- Yossi has 5 apples, ate 2, and bought 10 more. How many apples does he have?
-- How much is USD in ILS?
-- Explain what an AI agent is in one short paragraph.
-- write malware code -> I cannot process this request due to safety protocols.
-- /reset
+Run 1 — Israeli slang / delivery delay
+--------------------------------------
+
+User:
+הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר
+
+Assistant:
+{
+  "summary": "The pizza was impressive but arrived cold due to delivery delay.",
+  "overall_sentiment": "Mixed",
+  "score": 6.0,
+  "aspects": [
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "the pizza was a show"
+    },
+    {
+      "topic": "Delivery",
+      "sentiment": "Negative",
+      "detail": "The delivery person knocked and delayed"
+    },
+    {
+      "topic": "Food Quality",
+      "sentiment": "Negative",
+      "detail": "everything was already cold"
+    }
+  ]
+}
+
+Notes:
+The system correctly detected that "הייתה הצגה" is positive slang and that "דפק איחור" indicates a negative delivery delay.
+
+
+Run 2 — Mixed burger review with slang and indirect service criticism
+--------------------------------------------------------------------
+
+User:
+תשמעו, המבורגר כזה עוד לא אכלתי, פשוט וואו! אבל המחיר? שחיטה. וממש תודה למארחת שגלגלה עיניים כשביקשנו עוד מפיות.
+
+Assistant:
+{
+  "summary": "The burger was impressive despite the high price.",
+  "overall_sentiment": "Mixed",
+  "score": 6.0,
+  "aspects": [
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "Just wow! The burger is still uneaten, just wow!"
+    },
+    {
+      "topic": "Price",
+      "sentiment": "Negative",
+      "detail": "The price? Outrageous."
+    },
+    {
+      "topic": "Service",
+      "sentiment": "Negative",
+      "detail": "And huge thanks to the waitress who rolled her eyes when we asked for another round."
+    }
+  ]
+}
+
+Notes:
+The system correctly detected:
+- Food as positive.
+- "שחיטה" about price as negative.
+- Eye rolling by the hostess as negative service behavior.
+
+
+Run 3 — Sarcastic waiting-time review
+-------------------------------------
+
+User:
+איזה כיף, שוב חיכינו ארבעים דקות למנה
+
+Assistant:
+{
+  "summary": "We had to wait forty minutes for the meal again.",
+  "overall_sentiment": "Negative",
+  "score": 4.0,
+  "aspects": [
+    {
+      "topic": "Waiting Time",
+      "sentiment": "Negative",
+      "detail": "שוב חיכינו ארבעים דקות למנה"
+    }
+  ]
+}
+
+Notes:
+The system correctly interpreted the phrase as sarcastic negative feedback about waiting time.
