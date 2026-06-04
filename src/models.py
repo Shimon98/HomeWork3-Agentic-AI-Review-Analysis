@@ -68,7 +68,6 @@ class FinalAnswer(BaseModel):
 
     answer: str
 
-
 class ToolStep(BaseModel):
     """
     One tool call inside a multi-step plan.
@@ -103,3 +102,57 @@ class OrchestrationPlan(BaseModel):
     steps: list[ToolStep]
     final_goal: str
     confidence: float
+
+
+
+
+
+
+class ReviewAspect(BaseModel):
+    """
+    One aspect detected in a free-text review.
+
+    Example:
+    {
+        "topic": "Food",
+        "sentiment": "Positive",
+        "detail": "The food was described as excellent."
+    }
+    """
+
+    topic: str
+    sentiment: str
+    detail: str
+
+
+class ReviewAnalysisOutput(BaseModel):
+    """
+    Structured JSON output returned by the Review Analyzer Agent.
+
+    The output must be valid JSON only and must not include free text
+    outside this structure.
+
+    Example:
+    {
+        "summary": "Great food, but the service and price hurt the experience.",
+        "overall_sentiment": "Mixed",
+        "score": 6,
+        "aspects": [
+            {
+                "topic": "Food",
+                "sentiment": "Positive",
+                "detail": "The hamburger was described as excellent."
+            },
+            {
+                "topic": "Price",
+                "sentiment": "Negative",
+                "detail": "The price was described as too high."
+            }
+        ]
+    }
+    """
+
+    summary: str
+    overall_sentiment: str
+    score: float
+    aspects: list[ReviewAspect]
